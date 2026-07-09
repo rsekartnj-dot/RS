@@ -1,0 +1,28 @@
+# Electrochemistry Interactive Learning Platform - Task List
+
+- `[x]` Setup baseline files
+  - `[x]` Create `index.html` structure with dashboard, navigation, and module layouts
+  - `[x]` Create `style.css` containing base layout, design system (dark glassmorphism), and utility classes
+  - `[x]` Create script files (`app.js`, `galvanic.js`, `redox.js`, `electrolysis.js`, `quiz.js`)
+- `[x]` Implement core framework and UI shells
+  - `[x]` App shell, tabs switching, progress bars, and basic local storage tracker in `app.js`
+  - `[x]` Modal window for achievements and instructional guides
+- `[x]` Module 1: Galvanic Cell Builder
+  - `[x]` Define half-cell reduction potential database
+  - `[x]` Create SVG container rendering electrodes, wire, voltmeter, and salt bridge
+  - `[x]` Add drag-and-drop or select menus to assemble the cell
+  - `[x]` Run simulations: show electron arrows moving, ions migrating in solution, voltmeter updating, and cell potential math
+- `[x]` Module 2: Redox balancing Puzzle
+  - `[x]` Define diverse set of redox reactions (acidic/basic)
+  - `[x]` Build visual math representation of coefficients
+  - `[x]` Implement verification engine checking atoms and charge balance
+- `[x]` Module 3: Faraday's Electrolysis Simulator
+  - `[x]` Write Faraday's laws calculations engine ($m = \frac{I \cdot t \cdot M}{z \cdot F}$)
+  - `[x]` Add input controls (current, time, metal target selection)
+  - `[x]` Implement real-time cathode coating animation and gas bubble animations
+- `[x]` Module 4: Electro-Battle Quiz
+  - `[x]` Build electrochemistry question bank
+  - `[x]` Create gamified boss-battle interface
+- `[x]` Polish and Verify
+  - `[x]` Responsive styling adjustments
+  - `[x]` Verification via browser checks

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltLab: Interactive Electrochemistry Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">Volt<span>Lab</span></span>
+            </div>
+
+            <!-- Profile Widget -->
+            <div class="profile-card">
+                <div class="avatar-ring">
+                    <div class="avatar">⚡</div>
+                </div>
+                <div class="profile-info">
+                    <div class="user-name">ElectroExplorer</div>
+                    <div class="user-title">Novice Ion</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-label">
+                        <span>Level <span id="user-level">1</span></span>
+                        <span><span id="user-xp">0</span> / <span id="level-max-xp">100</span> XP</span>
+                    </div>
+                    <div class="xp-bar"><div class="xp-bar-fill" id="xp-fill" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Dashboard
+                </button>
+                <button class="nav-btn" data-tab="galvanic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Galvanic Lab
+                </button>
+                <button class="nav-btn" data-tab="redox">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 21H3v-5M12 12m-9 0a9 9 0 1 0 18 0 9 9 0 1 0 -18 0M21 3L12 12M3 21l9-9"/></svg>
+                    Redox Puzzle
+                </button>
+                <button class="nav-btn" data-tab="electrolysis">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V10M18 8V6a4 4 0 0 0-8 0v2M6 12a4 4 0 0 0-4 4v2h20v-2a4 4 0 0 0-4-4"/></svg>
+                    Faraday Plater
+                </button>
+                <button class="nav-btn" data-tab="quiz">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/></svg>
+                    Boss Battle Quiz
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Status Bar -->
+            <header class="top-bar">
+                <h1 id="screen-title">Academy Dashboard</h1>
+                <div class="streak-badge">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-count" id="streak-days">1</span> Day Streak
+                </div>
+            </header>
+
+            <!-- Screen: Dashboard -->
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <h2>Welcome back, Chemist!</h2>
+                            <p>Dive into interactive simulations, build circuits, balance complex redox equations, and battle resistance bosses to master the flow of electrons.</p>
+                            <button class="btn btn-primary" onclick="app.switchTab('galvanic')">Start Galvanic Lab ⚡</button>
+                        </div>
+                        <div class="hero-graphic">
+                            <div class="battery-animation">
+                                <div class="battery-body">
+                                    <div class="battery-liquid"></div>
+                                </div>
+                                <div class="battery-terminal"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-value" id="stats-total-xp">0</div>
+                            <div class="stat-label">Total XP Earned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔬</div>
+                            <div class="stat-value" id="stats-completed-activities">0</div>
+                            <div class="stat-label">Activities Played</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-value" id="stats-unlocked-achievements">0/6</div>
+                            <div class="stat-label">Achievements Unlocked</div>
+                        </div>
+                    </div>
+
+                    <!-- Module Overview & Achievements -->
+                    <div class="dashboard-details">
+                        <div class="panel module-cards">
+                            <h3>Learning Paths</h3>
+                            <div class="learning-cards">
+                                <div class="learning-card" onclick="app.switchTab('galvanic')">
+                                    <div class="card-icon" style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan);">🔬</div>
+                                    <div class="card-content">
+                                        <h4>Galvanic Cell Builder</h4>
+                                        <p>Build electrochemical cells, measure standard cell potentials ($E^0$), and observe ion flow.</p>
+                                        <div class="card-badge">Virtual Lab</div>
+                                    </div>
+                                </div>
+                                <div class="learning-card" onclick="app.switchTab('redox')">
+                                    <div class="card-icon" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-purple);">🧩</div>
+                                    <div class="card-content">
+                                        <h4>Redox Balancing Puzzle</h4>
+                                        <p>Learn to balance reduction-oxidation reactions in acidic and basic media using visual tokens.</p>
+                                        <div class="card-badge">Puzzle Game</div>
+                                    </div>
+                                </div>
+                                <div class="learning-card" onclick="app.switchTab('electrolysis')">
+                                    <div class="card-icon" style="background: rgba(234, 179, 8, 0.1); color: var(--accent-gold);">⚙️</div>
+                                    <div class="card-content">
+                                        <h4>Faraday's Electrolysis Simulator</h4>
+                                        <p>Apply current to deposit metals onto cathodes. Calculate precise mass yields using Faraday's Laws.</p>
+                                        <div class="card-badge">Sandbox Sim</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel achievements-panel">
+                            <h3>Achievements</h3>
+                            <div class="achievements-list" id="achievements-container">
+                                <!-- Achievements will be generated by app.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Galvanic Lab -->
+            <section id="tab-galvanic" class="tab-content">
+                <div class="lab-layout">
+                    <!-- Control Sidebar -->
+                    <div class="panel lab-controls">
+                        <h3>Cell Configurations</h3>
+                        
+                        <div class="control-group">
+                            <label for="anode-select">Anode (Left Beaker - Oxidation)</label>
+                            <select id="anode-select" class="form-select">
+                                <option value="Zn" selected>Zinc (Zn/Zn²⁺) [-0.76 V]</option>
+                                <option value="Fe">Iron (Fe/Fe²⁺) [-0.44 V]</option>
+                                <option value="Cu">Copper (Cu/Cu²⁺) [+0.34 V]</option>
+                                <option value="Ag">Silver (Ag/Ag⁺) [+0.80 V]</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="cathode-select">Cathode (Right Beaker - Reduction)</label>
+                            <select id="cathode-select" class="form-select">
+                                <option value="Zn">Zinc (Zn/Zn²⁺) [-0.76 V]</option>
+                                <option value="Fe">Iron (Fe/Fe²⁺) [-0.44 V]</option>
+                                <option value="Cu" selected>Copper (Cu/Cu²⁺) [+0.34 V]</option>
+                                <option value="Ag">Silver (Ag/Ag⁺) [+0.80 V]</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="toggle-container">
+                                <input type="checkbox" id="saltbridge-toggle" checked>
+                                <span class="toggle-slider"></span>
+                                Insert Salt Bridge (KNO₃)
+                            </label>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="toggle-container">
+                                <input type="checkbox" id="wire-toggle" checked>
+                                <span class="toggle-slider"></span>
+                                Connect Circuit Wires
+                            </label>
+                        </div>
+
+                        <div class="cell-data-panel">
+                            <h4>Cell Readouts</h4>
+                            <div class="readout-row">
+                                <span>Voltmeter E°<sub>cell</sub>:</span>
+                                <span id="voltmeter-readout" class="lcd-text">0.00 V</span>
+                            </div>
+                            <div class="readout-row">
+                                <span>Cell Notation:</span>
+                                <span id="cell-notation" class="mono-text">Zn | Zn²⁺ || Cu²⁺ | Cu</span>
+                            </div>
+                            <div class="readout-row">
+                                <span>Spontaneous?</span>
+                                <span id="spontaneous-badge" class="badge badge-success">Yes</span>
+                            </div>
+                        </div>
+
+                        <div class="half-reactions">
+                            <h4>Half-Reactions</h4>
+                            <div class="reaction-block oxidation">
+                                <span class="rxn-type">Oxidation (Anode):</span>
+                                <div id="oxidation-equation" class="equation">Zn(s) → Zn²⁺(aq) + 2e⁻</div>
+                            </div>
+                            <div class="reaction-block reduction">
+                                <span class="rxn-type">Reduction (Cathode):</span>
+                                <div id="reduction-equation" class="equation">Cu²⁺(aq) + 2e⁻ → Cu(s)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Viewport -->
+                    <div class="panel lab-viewport">
+                        <div class="viewport-header">
+                            <span class="lab-title">Electrochemical Circuit Simulation</span>
+                            <div class="flow-status" id="flow-status-text">Ready to run...</div>
+                        </div>
+                        <div class="canvas-container">
+                            <svg id="galvanic-svg" viewBox="0 0 800 450" class="sim-svg">
+                                <!-- Visual definitions for drop shadows, pattern filters -->
+                                <defs>
+                                    <linearGradient id="anodeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#FF8E53" />
+                                        <stop offset="100%" stop-color="#FF5B00" />
+                                    </linearGradient>
+                                    <linearGradient id="cathodeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#4FACFE" />
+                                        <stop offset="100%" stop-color="#00F2FE" />
+                                    </linearGradient>
+                                    <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(79, 172, 254, 0.2)" />
+                                        <stop offset="100%" stop-color="rgba(0, 242, 254, 0.4)" />
+                                    </linearGradient>
+                                    <!-- Zinc and copper sulfate solutions colors -->
+                                    <linearGradient id="znSolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(150, 150, 150, 0.15)" />
+                                        <stop offset="100%" stop-color="rgba(180, 180, 180, 0.3)" />
+                                    </linearGradient>
+                                    <linearGradient id="cuSolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(0, 150, 255, 0.15)" />
+                                        <stop offset="100%" stop-color="rgba(0, 100, 255, 0.4)" />
+                                    </linearGradient>
+                                    <linearGradient id="feSolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(0, 200, 100, 0.1)" />
+                                        <stop offset="100%" stop-color="rgba(0, 150, 80, 0.3)" />
+                                    </linearGradient>
+                                    <linearGradient id="agSolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(200, 220, 255, 0.1)" />
+                                        <stop offset="100%" stop-color="rgba(150, 180, 220, 0.25)" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Wire Circuit -->
+                                <path id="circuit-wire" d="M 230 150 L 230 60 L 570 60 L 570 150" fill="none" stroke="#2D3748" stroke-width="4" stroke-linecap="round"/>
+                                <path id="electron-path" d="M 230 150 L 230 60 L 570 60 L 570 150" fill="none" stroke="transparent" stroke-width="4"/>
+
+                                <!-- Voltmeter -->
+                                <g transform="translate(400, 60)">
+                                    <circle cx="0" cy="0" r="35" fill="#1A202C" stroke="#4A5568" stroke-width="3"/>
+                                    <text x="0" y="8" text-anchor="middle" fill="#00F2FE" font-family="Orbitron" font-weight="bold" font-size="12" id="svg-volts">0.00V</text>
+                                    <path d="M 0 0 L 0 -22" stroke="#FF5B00" stroke-width="2.5" stroke-linecap="round" id="voltmeter-needle" transform="rotate(0)"/>
+                                    <circle cx="0" cy="0" r="4" fill="#E2E8F0"/>
+                                    <text x="0" y="25" text-anchor="middle" fill="#A0AEC0" font-size="8" font-family="Inter" font-weight="bold">VOLTMETER</text>
+                                </g>
+
+                                <!-- Beaker Left -->
+                                <g transform="translate(130, 170)">
+                                    <!-- Fluid -->
+                                    <rect x="20" y="50" width="160" height="150" rx="10" ry="10" fill="url(#znSolGrad)" id="anode-solution-fluid"/>
+                                    <!-- Beaker Glass Outer Outline -->
+                                    <path d="M 20 40 L 20 200 A 10 10 0 0 0 30 210 L 170 210 A 10 10 0 0 0 180 200 L 180 40" fill="none" stroke="#A0AEC0" stroke-width="4" stroke-linecap="round"/>
+                                    <!-- Electrode -->
+                                    <rect id="anode-electrode-svg" x="85" y="-20" width="30" height="150" fill="url(#anodeGrad)" rx="3"/>
+                                    <!-- Label -->
+                                    <text x="100" y="235" text-anchor="middle" fill="#FF8E53" font-size="14" font-weight="bold" id="anode-label">ANODE (-)</text>
+                                    <text x="100" y="250" text-anchor="middle" fill="#A0AEC0" font-size="11" id="anode-sol-label">ZnSO₄ Solution</text>
+                                    <!-- Ion Emitters -->
+                                    <g id="anode-ions-group"></g>
+                                </g>
+
+                                <!-- Beaker Right -->
+                                <g transform="translate(470, 170)">
+                                    <!-- Fluid -->
+                                    <rect x="20" y="50" width="160" height="150" rx="10" ry="10" fill="url(#cuSolGrad)" id="cathode-solution-fluid"/>
+                                    <!-- Beaker Glass -->
+                                    <path d="M 20 40 L 20 200 A 10 10 0 0 0 30 210 L 170 210 A 10 10 0 0 0 180 200 L 180 40" fill="none" stroke="#A0AEC0" stroke-width="4" stroke-linecap="round"/>
+                                    <!-- Electrode -->
+                                    <rect id="cathode-electrode-svg" x="85" y="-20" width="30" height="150" fill="url(#cathodeGrad)" rx="3"/>
+                                    <!-- Cathode Plating Layer (grows on top) -->
+                                    <rect id="cathode-plating-svg" x="83" y="-20" width="34" height="150" fill="none" opacity="0.6" rx="4"/>
+                                    <!-- Label -->
+                                    <text x="100" y="235" text-anchor="middle" fill="#00F2FE" font-size="14" font-weight="bold" id="cathode-label">CATHODE (+)</text>
+                                    <text x="100" y="250" text-anchor="middle" fill="#A0AEC0" font-size="11" id="cathode-sol-label">CuSO₄ Solution</text>
+                                    <!-- Ion Emitters -->
+                                    <g id="cathode-ions-group"></g>
+                                </g>
+
+                                <!-- Salt Bridge -->
+                                <g id="salt-bridge-group">
+                                    <!-- Glass tube -->
+                                    <path d="M 270 240 L 270 140 A 20 20 0 0 1 290 120 L 510 120 A 20 20 0 0 1 530 140 L 530 240" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="32" stroke-linecap="square" id="saltbridge-tube-bg"/>
+                                    <path d="M 270 240 L 270 140 A 20 20 0 0 1 290 120 L 510 120 A 20 20 0 0 1 530 140 L 530 240" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="26" stroke-linecap="square" id="saltbridge-tube"/>
+                                    <path d="M 270 240 L 270 140 A 20 20 0 0 1 290 120 L 510 120 A 20 20 0 0 1 530 140 L 530 240" fill="none" stroke="transparent" stroke-width="26" id="saltbridge-center-path"/>
+                                    <text x="400" y="150" text-anchor="middle" fill="#2D3748" font-size="10" font-weight="bold" font-family="Inter" id="saltbridge-text">SALT BRIDGE (KNO₃)</text>
+                                    <!-- Salt bridge ions group -->
+                                    <g id="saltbridge-ions-group"></g>
+                                </g>
+
+                                <!-- Electron Particles (Moving) -->
+                                <g id="electrons-container"></g>
+                            </svg>
+                        </div>
+                        <div class="explanation-box">
+                            <p id="concept-explanation"><strong>How standard cells work:</strong> Electrons flow from the Anode (where oxidation occurs) to the Cathode (where reduction occurs) via the external circuit wire. The salt bridge completes the circuit by allowing ions to migrate, neutralizing charge buildup in both solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Redox Puzzle -->
+            <section id="tab-redox" class="tab-content">
+                <div class="puzzle-layout">
+                    <!-- Left sidebar with levels & instructions -->
+                    <div class="panel puzzle-selector">
+                        <h3>Redox Challenges</h3>
+                        <div class="level-menu" id="redox-levels-list">
+                            <!-- Populated dynamically by redox.js -->
+                        </div>
+                        <div class="level-info-box">
+                            <h4 id="level-title">Balancing Redox</h4>
+                            <p id="level-hint">Ensure both the number of atoms and the net charges balance on both sides of the reaction.</p>
+                            <span class="badge badge-medium" id="media-condition-badge">Acidic Solution</span>
+                        </div>
+                        <button class="btn btn-secondary w-full" id="btn-show-hint">Show Step-by-Step Guide</button>
+                    </div>
+
+                    <!-- Center Work area -->
+                    <div class="panel puzzle-board">
+                        <div class="board-header">
+                            <span>Interactive Balancing Sandbox</span>
+                            <span id="level-points-value">XP Reward: +40 XP</span>
+                        </div>
+
+                        <!-- Main balancing interface -->
+                        <div class="balancing-interface">
+                            <!-- Equation Area -->
+                            <div class="equation-row" id="equation-interactive-container">
+                                <!-- Generated Dynamically: Coefficients buttons + Chemical symbols -->
+                            </div>
+
+                            <!-- Dashboard of counts -->
+                            <div class="balance-sheets">
+                                <!-- Reactants vs Products Balance sheet -->
+                                <div class="sheet">
+                                    <h5>Reactants Side</h5>
+                                    <div class="sheet-box">
+                                        <div class="sheet-row total-charge">
+                                            <span>Net Charge:</span>
+                                            <span id="reactants-charge" class="badge">0</span>
+                                        </div>
+                                        <ul class="atom-counts" id="reactants-atoms">
+                                            <!-- Dynamically filled -->
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="balance-indicator">
+                                    <div class="balance-scale-graphic">
+                                        <div class="scale-beam" id="scale-beam-rot">⚖️</div>
+                                    </div>
+                                    <div class="balance-status-text" id="balance-status-feedback">Unbalanced</div>
+                                </div>
+
+                                <div class="sheet">
+                                    <h5>Products Side</h5>
+                                    <div class="sheet-box">
+                                        <div class="sheet-row total-charge">
+                                            <span>Net Charge:</span>
+                                            <span id="products-charge" class="badge">0</span>
+                                        </div>
+                                        <ul class="atom-counts" id="products-atoms">
+                                            <!-- Dynamically filled -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="board-footer">
+                            <button class="btn btn-primary" id="btn-check-balance">Verify Coefficients ✓</button>
+                            <button class="btn btn-secondary" id="btn-reset-puzzle">Reset Equation ↺</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Tutorial Modal -->
+                <div class="modal" id="hint-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="hint-modal-title">Balancing Step-by-Step Guide</h3>
+                            <button class="modal-close" onclick="redox.closeHintModal()">&times;</button>
+                        </div>
+                        <div class="modal-body" id="hint-modal-body">
+                            <!-- Filled dynamically by redox.js -->
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="redox.closeHintModal()">Got it!</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Faraday Plater -->
+            <section id="tab-electrolysis" class="tab-content">
+                <div class="lab-layout">
+                    <!-- Left: Control sliders -->
+                    <div class="panel lab-controls">
+                        <h3>Faraday Settings</h3>
+                        
+                        <div class="control-group">
+                            <label for="electrolyte-select">Target Ion Electrolyte</label>
+                            <select id="electrolyte-select" class="form-select">
+                                <option value="Ag" selected>Silver (Ag⁺) [Molar Mass: 107.87 g/mol]</option>
+                                <option value="Cu">Copper (Cu²⁺) [Molar Mass: 63.55 g/mol]</option>
+                                <option value="Au">Gold (Au³⁺) [Molar Mass: 196.97 g/mol]</option>
+                                <option value="Ni">Nickel (Ni²⁺) [Molar Mass: 58.69 g/mol]</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <div class="slider-header">
+                                <label for="current-slider">Amperage / Current (I)</label>
+                                <span class="slider-val" id="current-slider-val">2.5 A</span>
+                            </div>
+                            <input type="range" id="current-slider" min="0.5" max="5.0" step="0.1" value="2.5" class="form-slider">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="slider-header">
+                                <label for="time-slider">Plating Time (t)</label>
+                                <span class="slider-val" id="time-slider-val">10 min</span>
+                            </div>
+                            <input type="range" id="time-slider" min="1" max="60" step="1" value="10" class="form-slider">
+                        </div>
+
+                        <button class="btn btn-primary w-full" id="btn-run-plating">Start Electroplating ⚡</button>
+                        <button class="btn btn-secondary w-full" id="btn-reset-plating" style="margin-top: 10px;">Reset Cell ↺</button>
+
+                        <div class="cell-data-panel" style="margin-top: 20px;">
+                            <h4>Faraday Math Engine</h4>
+                            <div class="formula-box">
+                                m = (I &middot; t &middot; M) / (z &middot; F)
+                            </div>
+                            <div class="readout-row">
+                                <span>Electrons Exchanged (z):</span>
+                                <span id="faraday-electrons-z" class="mono-text">1</span>
+                            </div>
+                            <div class="readout-row">
+                                <span>Charge Passed (Q = I·t):</span>
+                                <span id="faraday-charge-q" class="mono-text">1500 C</span>
+                            </div>
+                            <div class="readout-row">
+                                <span>Moles of e⁻ (n = Q/F):</span>
+                                <span id="faraday-moles-e" class="mono-text">0.0155 mol</span>
+                            </div>
+                            <div class="readout-row math-highlight">
+                                <span>Mass Deposited (m):</span>
+                                <span id="faraday-mass" class="lcd-text">0.000 g</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Simulation Canvas -->
+                    <div class="panel lab-viewport">
+                        <div class="viewport-header">
+                            <span class="lab-title">Industrial Electroplating Bath</span>
+                            <div class="sim-speed-indicator">
+                                <span class="speed-pulse" id="pulse-indicator"></span>
+                                <span id="plating-status">Idle</span>
+                            </div>
+                        </div>
+                        <div class="canvas-container">
+                            <svg id="electrolysis-svg" viewBox="0 0 800 450" class="sim-svg">
+                                <defs>
+                                    <linearGradient id="electrolyteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(0, 191, 255, 0.15)"/>
+                                        <stop offset="100%" stop-color="rgba(0, 100, 255, 0.3)"/>
+                                    </linearGradient>
+                                    <linearGradient id="anodePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#718096"/>
+                                        <stop offset="100%" stop-color="#4A5568"/>
+                                    </linearGradient>
+                                    <!-- Metallic coatings gradients -->
+                                    <linearGradient id="coatAg" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#E2E8F0" />
+                                        <stop offset="100%" stop-color="#CBD5E1" />
+                                    </linearGradient>
+                                    <linearGradient id="coatCu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#B87333" />
+                                        <stop offset="100%" stop-color="#E58E49" />
+                                    </linearGradient>
+                                    <linearGradient id="coatAu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#FCD34D" />
+                                        <stop offset="100%" stop-color="#F59E0B" />
+                                    </linearGradient>
+                                    <linearGradient id="coatNi" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#94A3B8" />
+                                        <stop offset="100%" stop-color="#64748B" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Circuit power supply battery -->
+                                <g transform="translate(400, 60)">
+                                    <rect x="-60" y="-30" width="120" height="50" rx="6" fill="#1E293B" stroke="#475569" stroke-width="3" />
+                                    <text x="0" y="2" text-anchor="middle" fill="#10B981" font-family="Orbitron" font-weight="bold" font-size="12" id="electrolysis-voltage-display">3.00 V</text>
+                                    <text x="0" y="15" text-anchor="middle" fill="#64748B" font-size="8" font-family="Inter" font-weight="bold">DC POWER SOURCE</text>
+                                    <!-- Terminals -->
+                                    <circle cx="-40" cy="20" r="8" fill="#EF4444" />
+                                    <text x="-40" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold">+</text>
+                                    <circle cx="40" cy="20" r="8" fill="#3B82F6" />
+                                    <text x="40" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold">-</text>
+                                </g>
+
+                                <!-- Wires -->
+                                <!-- Pos to Anode (Left) -->
+                                <path d="M 360 80 L 230 80 L 230 150" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Neg to Cathode (Right) -->
+                                <path d="M 440 80 L 570 80 L 570 150" fill="none" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+
+                                <!-- Beaker Container -->
+                                <g transform="translate(130, 160)">
+                                    <!-- Solution Fluid -->
+                                    <rect x="20" y="50" width="500" height="180" rx="12" ry="12" fill="url(#electrolyteGrad)" id="electrolyte-fluid"/>
+                                    <!-- Glass Vessel -->
+                                    <path d="M 20 30 L 20 230 A 12 12 0 0 0 32 242 L 508 242 A 12 12 0 0 0 520 230 L 520 30" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                    
+                                    <!-- Left Electrode (Anode: e.g. Inert Platinum or Copper Counter) -->
+                                    <rect x="80" y="-10" width="40" height="170" fill="url(#anodePlateGrad)" rx="3" id="electrolysis-anode"/>
+                                    <text x="100" y="195" text-anchor="middle" fill="#EF4444" font-size="12" font-weight="bold">ANODE (+)</text>
+                                    <text x="100" y="210" text-anchor="middle" fill="#94A3B8" font-size="10" id="electrolysis-anode-label">Platinum (Inert)</text>
+
+                                    <!-- Right Electrode (Cathode: Key/Spoon being Plated) -->
+                                    <g transform="translate(420, 0)">
+                                        <!-- Hanger/wire -->
+                                        <line x1="20" y1="-10" x2="20" y2="40" stroke="#3B82F6" stroke-width="4"/>
+                                        
+                                        <!-- Spoon/Key Shape to Plate -->
+                                        <g id="plating-target-group">
+                                            <!-- Basic Key Outline -->
+                                            <!-- Loop handle -->
+                                            <circle cx="20" cy="50" r="20" fill="#475569" stroke="#64748B" stroke-width="3" id="key-handle-base"/>
+                                            <circle cx="20" cy="50" r="8" fill="#1E293B" id="key-handle-hole"/>
+                                            <!-- Key Shaft -->
+                                            <rect x="16" y="70" width="8" height="60" fill="#475569" stroke="#64748B" stroke-width="2" id="key-shaft-base"/>
+                                            <!-- Teeth -->
+                                            <path d="M 24 100 L 36 100 L 36 110 L 24 110 L 24 118 L 32 118 L 32 126 L 24 126" fill="#475569" stroke="#64748B" stroke-width="2" id="key-teeth-base"/>
+
+                                            <!-- Coated layer overlay (grows with opacity and filter size) -->
+                                            <circle cx="20" cy="50" r="21.5" fill="none" stroke-width="3" id="key-handle-coat" opacity="0"/>
+                                            <path d="M 15 70 L 15 131 L 25 131 L 25 70 Z" fill="none" id="key-shaft-coat" opacity="0"/>
+                                            <path d="M 23 99 L 37.5 99 L 37.5 111 L 23 111 L 23 117 L 33.5 117 L 33.5 127 L 23 127" fill="none" id="key-teeth-coat" opacity="0"/>
+                                        </g>
+                                        
+                                        <text x="20" y="195" text-anchor="middle" fill="#3B82F6" font-size="12" font-weight="bold">CATHODE (-)</text>
+                                        <text x="20" y="210" text-anchor="middle" fill="#94A3B8" font-size="10">Iron Key</text>
+                                    </g>
+                                </g>
+
+                                <!-- Bubble / Gas particles and metal deposition particle animations container -->
+                                <g id="electrolysis-particles-group"></g>
+                            </svg>
+                        </div>
+                        <div class="explanation-box">
+                            <p><strong>Faraday's Law of Electrolysis:</strong> The mass (m) of a substance altered at an electrode is directly proportional to the amount of electric charge (Q = I &middot; t) passed through the circuit. Ag⁺ plates faster than Cu²⁺ or Au³⁺ per mole of electrons because it requires only 1 electron to reduce standard silver ions, compared to 2 or 3 for others.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Boss Battle Quiz -->
+            <section id="tab-quiz" class="tab-content">
+                <div class="quiz-layout">
+                    <!-- Boss Status Dashboard -->
+                    <div class="panel boss-panel">
+                        <div class="boss-display">
+                            <div class="boss-avatar-container">
+                                <div class="boss-avatar" id="boss-sprite">👿</div>
+                                <div class="lightning-aura" id="boss-aura"></div>
+                            </div>
+                            <div class="boss-details">
+                                <h3 id="boss-name">The Ohmic Overlord</h3>
+                                <span class="badge badge-error" id="boss-element">Weakness: Redox Voltage</span>
+                                
+                                <div class="health-container">
+                                    <div class="health-label">Boss Shield Energy</div>
+                                    <div class="health-bar"><div class="health-bar-fill" id="boss-health-fill" style="width: 100%"></div></div>
+                                    <div class="health-numeric" id="boss-health-text">100 / 100 HP</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Player Shield Status -->
+                        <div class="player-battle-status">
+                            <div class="player-hp">
+                                <span>Player Battery Shield:</span>
+                                <div class="battery-life-container">
+                                    <div class="battery-life-bar" id="player-shield-fill" style="width: 100%"></div>
+                                </div>
+                                <span id="player-shield-text">100% Charged</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Battle Arena (Question Container) -->
+                    <div class="panel quiz-arena">
+                        <div class="arena-header">
+                            <span id="quiz-question-number">Question 1 of 5</span>
+                            <span class="arena-timer" id="arena-timer-readout">Time left: 45s</span>
+                        </div>
+
+                        <!-- Question Prompt -->
+                        <div class="question-container">
+                            <h3 id="quiz-question-text">Loading battery terminal challenge...</h3>
+                        </div>
+
+                        <!-- Answers Choices -->
+                        <div class="answers-grid" id="quiz-options-container">
+                            <!-- Answer buttons will be rendered here -->
+                        </div>
+
+                        <div class="battle-actions">
+                            <button class="btn btn-primary" id="btn-next-question" style="display: none;">Next Battle Phase →</button>
+                            <button class="btn btn-secondary" id="btn-forfeit" onclick="quiz.forfeitBattle()">Forfeit Battle 🏳️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battle Result Overlay Modal -->
+                <div class="modal" id="quiz-result-modal">
+                    <div class="modal-content text-center">
+                        <div class="modal-header justify-center">
+                            <h3 id="quiz-result-title">Victory!</h3>
+                        </div>
+                        <div class="modal-body">
+                            <div id="quiz-result-icon" class="large-icon">🏆</div>
+                            <p id="quiz-result-summary">You depleted the boss's resistance energy!</p>
+                            <div class="xp-award-box">
+                                <span class="xp-plus">+100 XP</span>
+                            </div>
+                            <div class="unlocked-achievements-badge" id="quiz-achievement-unlocked" style="display: none;">
+                                🏅 Unlocked Achievement: <span id="unlocked-achievement-name">Volt Virtuoso</span>
+                            </div>
+                        </div>
+                        <div class="modal-footer justify-center">
+                            <button class="btn btn-primary" onclick="quiz.closeResultModal()">Return to Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Achievement Toast Notification -->
+    <div class="toast" id="achievement-toast">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-content">
+            <div class="toast-title">Achievement Unlocked!</div>
+            <div class="toast-body" id="achievement-toast-body">Volt Virtuoso</div>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+    <script src="galvanic.js"></script>
+    <script src="redox.js"></script>
+    <script src="electrolysis.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
